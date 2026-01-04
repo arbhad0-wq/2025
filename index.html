@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ponnah 🤍 Our Love Story</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* Music Toggle Button */
+        .music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .music-toggle.muted {
+            background: rgba(200, 200, 200, 0.9);
+        }
+
+        /* Page Container */
+        .page {
+            min-height: 100vh;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .page.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 15s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Page 1 - Welcome */
+        .page-1 {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+        }
+
+        .welcome-content {
+            text-align: center;
+            z-index: 10;
+            animation: fadeInUp 1.5s ease;
+        }
+
+        .welcome-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .welcome-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 50px;
+        }
+
+        .btn-begin {
+            padding: 15px 50px;
+            font-size: 1.2rem;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            animation: glow 2s infinite;
+        }
+
+        .btn-begin:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+            }
+            50% {
+                box-shadow: 0 10px 50px rgba(255, 255, 255, 0.6);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Page 2 - Love Letter */
+        .page-2 {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #a8b5ff 0%, #c5a3ff 100%);
+            padding: 50px 20px;
+            position: relative;
+        }
+
+        .letter-container {
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+
+        .letter-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .letter-text {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #333;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: typewriter 1s ease forwards;
+        }
+
+        .letter-text:nth-child(2) { animation-delay: 0.5s; }
+        .letter-text:nth-child(3) { animation-delay: 1s; }
+        .letter-text:nth-child(4) { animation-delay: 1.5s; }
+        .letter-text:nth-child(5) { animation-delay: 2s; }
+
+        @keyframes typewriter {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .btn-continue {
+            display: block;
+            margin: 40px auto 0;
+            padding: 12px 40px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 1s ease 2.5s forwards;
+        }
+
+        .btn-continue:hover {
+            background: #764ba2;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Page 3 - Moments Slideshow */
+        .page-3 {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+            padding: 50px 20px;
+            min-height: 100vh;
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 40px;
+            z-index: 10;
+        }
+
+        .gallery-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #764ba2;
+            margin-bottom: 15px;
+        }
+
+        .gallery-subtitle {
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        /* Slideshow Container */
+        .slideshow-container {
+            position: relative;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            z-index: 10;
+        }
+
+        .slide {
+            display: none;
+            position: relative;
+            width: 100%;
+            animation: fadeSlide 0.8s ease;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .slide-content {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            background: white;
+        }
+
+        .slide img,
+        .slide video {
+            width: 100%;
+            height: auto;
+            max-height: 600px;
+            object-fit: contain;
+            display: block;
+            background: #f5f5f5;
+        }
+
+        .slide-caption {
+            background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.6));
+            color: white;
+            padding: 30px;
+            font-size: 1.5rem;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+        }
+
+        /* Navigation Arrows */
+        .slide-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            color: #764ba2;
+            border: none;
+            font-size: 2.5rem;
+            padding: 20px 25px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .slide-nav:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .prev {
+            left: -60px;
+        }
+
+        .next {
+            right: -60px;
+        }
+
+        /* Slide Counter */
+        .slide-counter {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 1.2rem;
+            color: #764ba2;
+            font-weight: 500;
+        }
+
+        /* Dots Navigation */
+        .dots-container {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .dot {
+            height: 15px;
+            width: 15px;
+            margin: 0 8px;
+            background-color: rgba(118, 75, 162, 0.3);
+            border-radius: 50%;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background-color: #764ba2;
+            transform: scale(1.3);
+        }
+
+        .dot:hover {
+            background-color: rgba(118, 75, 162, 0.6);
+            transform: scale(1.2);
+        }
+
+        .btn-final {
+            display: block;
+            margin: 60px auto 40px;
+            padding: 15px 50px;
+            background: #764ba2;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .btn-final:hover {
+            background: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Page 4 - Final Message */
+        .page-4 {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 50px 20px;
+            position: relative;
+        }
+
+        .final-content {
+            max-width: 800px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .final-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .final-message {
+            font-size: 1.3rem;
+            color: white;
+            line-height: 2;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.5s backwards;
+        }
+
+        .final-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.95);
+            font-style: italic;
+            margin-top: 40px;
+            animation: fadeInUp 1s ease 1s backwards;
+        }
+
+        /* Modal for fullscreen images */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            animation: zoomIn 0.5s ease;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            transform: scale(1.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .welcome-title {
+                font-size: 2.5rem;
+            }
+            
+            .welcome-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .letter-container {
+                padding: 40px 30px;
+            }
+
+            .letter-title {
+                font-size: 2rem;
+            }
+
+            .gallery-title {
+                font-size: 2.5rem;
+            }
+
+            .prev {
+                left: 10px;
+            }
+
+            .next {
+                right: 10px;
+            }
+
+            .slide-nav {
+                font-size: 2rem;
+                padding: 15px 20px;
+            }
+
+            .slide img,
+            .slide video {
+                height: 350px;
+            }
+
+            .slide-caption {
+                font-size: 1.2rem;
+                padding: 20px;
+            }
+
+            .final-title {
+                font-size: 2.5rem;
+            }
+
+            .final-message {
+                font-size: 1.1rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .slideshow-container {
+                padding: 0 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Audio -->
+    <audio id="bgMusic" loop>
+        <source src="Kaana Kuyile - Deepak Dev.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Toggle Button -->
+    <div class="music-toggle" id="musicToggle">
+        🎵
+    </div>
+
+    <!-- Floating Hearts Background -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <!-- Page 1: Welcome -->
+    <div class="page page-1 active" id="page1">
+        <div class="welcome-content">
+            <h1 class="welcome-title">Ponnah 🤍 Our Love Story</h1>
+            <p class="welcome-subtitle">A journey of love, laughter, and forever</p>
+            <button class="btn-begin" onclick="goToPage(2)">Click to Begin</button>
+        </div>
+    </div>
+
+    <!-- Page 2: Love Letter -->
+    <div class="page page-2" id="page2">
+        <div class="letter-container">
+            <h2 class="letter-title">To My Dearest Love</h2>
+            <p class="letter-text">
+                Every day with you feels like a blessing. When I wake up and hear your voice, I know that I'm exactly where I'm meant to be.
+            </p>
+            <p class="letter-text">
+                2025 gave me my greatest gift — you. Every moment we've shared has been a treasure, every laugh a memory I'll cherish forever.
+            </p>
+            <p class="letter-text">
+                You make the ordinary extraordinary. A simple walk becomes an adventure, a quiet evening becomes magic, and every day becomes a reason to be grateful.
+            </p>
+            <p class="letter-text">
+                This website is just a small piece of how much I love you. Words can never fully capture what you mean to me, but I hope this shows you even a fraction of the joy you bring to my life.
+            </p>
+            <button class="btn-continue" onclick="goToPage(3)">Continue Our Journey</button>
+        </div>
+    </div>
+
+    <!-- Page 3: Moments Slideshow -->
+    <div class="page page-3" id="page3">
+        <div class="gallery-header">
+            <h2 class="gallery-title">Our Beautiful Moments</h2>
+            <p class="gallery-subtitle">Every picture tells our story</p>
+        </div>
+        
+        <div class="slideshow-container">
+            <!-- Previous Button -->
+            <button class="slide-nav prev" onclick="changeSlide(-1)">❮</button>
+
+            <!-- Slide 1 -->
+            <div class="slide active">
+                <div class="slide-content">
+                    <img src="1.jpeg" alt="Our moment">
+                    <div class="slide-caption">Us together</div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide">
+                <div class="slide-content">
+                    <img src="2.jpeg" alt="Our moment">
+                    <div class="slide-caption">That day I fell again</div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide">
+                <div class="slide-content">
+                    <img src="3.jpeg" alt="Our moment">
+                    <div class="slide-caption">Forever starts here</div>
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide">
+                <div class="slide-content">
+                    <img src="4.jpeg" alt="Our moment">
+                    <div class="slide-caption">You and me against the world</div>
+                </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="slide">
+                <div class="slide-content">
+                    <img src="5.jpeg" alt="Our moment">
+                    <div class="slide-caption">Love in every glance</div>
+                </div>
+            </div>
+
+            <!-- Slide 6 -->
+            <div class="slide">
+                <div class="slide-content">
+                    <img src="6.jpeg" alt="Our moment">
+                    <div class="slide-caption">Perfect moments with you</div>
+                </div>
+            </div>
+
+            <!-- Slide 7 -->
+            <div class="slide">
+                <div class="slide-content">
+                    <img src="7.jpeg" alt="Our moment">
+                    <div class="slide-caption">Every smile, every memory</div>
+                </div>
+            </div>
+
+            <!-- Slide 8 -->
+            <div class="slide">
+                <div class="slide-content">
+                    <img src="8.jpeg" alt="Our moment">
+                    <div class="slide-caption">Together is our favorite place</div>
+                </div>
+            </div>
+            
+            <!-- Next Button -->
+            <button class="slide-nav next" onclick="changeSlide(1)">❯</button>
+        </div>
+
+        <!-- Slide Counter -->
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">8</span>
+        </div>
+
+        <!-- Dots Navigation -->
+        <div class="dots-container">
+            <span class="dot active" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+            <span class="dot" onclick="currentSlide(3)"></span>
+            <span class="dot" onclick="currentSlide(4)"></span>
+            <span class="dot" onclick="currentSlide(5)"></span>
+            <span class="dot" onclick="currentSlide(6)"></span>
+            <span class="dot" onclick="currentSlide(7)"></span>
+            <span class="dot" onclick="currentSlide(8)"></span>
+        </div>
+
+        <button class="btn-final" onclick="goToPage(4)">One More Thing...</button>
+    </div>
+
+    <!-- Page 4: Final Message -->
+    <div class="page page-4" id="page4">
+        <div class="final-content">
+            <h2 class="final-title">I'd Choose You Again</h2>
+            <p class="final-message">
+                In every lifetime, in every universe, in every possibility — I'd choose you. Always.
+            </p>
+            <p class="final-message">
+                Thank you for being my partner, my best friend, my everything. This website is just a small piece of how much I love you.
+            </p>
+            <p class="final-message">
+                As we step into 2025 together, I want you to know — you're not just my New Year's wish, you're my forever wish. Let's walk hand in hand through every season, every challenge, every joy, until our very last breath.
+            </p>
+            <p class="final-message">
+                Happy New Year, my love! Here's to a lifetime of us, together until the end of time. 🤍
+            </p>
+            <p class="final-quote">
+                "You are my today and all of my tomorrows."
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal for fullscreen images -->
+    <div class="modal" id="modal">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImg">
+    </div>
+
+    <script>
+        // Music Control
+        const music = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        let isMuted = false;
+        let musicStarted = false;
+
+        // Function to start music
+        function startMusic() {
+            if (!musicStarted) {
+                music.play().then(() => {
+                    musicStarted = true;
+                    isMuted = false;
+                    musicToggle.textContent = '🎵';
+                    musicToggle.classList.remove('muted');
+                }).catch(e => {
+                    console.log('Autoplay prevented. User interaction required.');
+                });
+            }
+        }
+
+        // Try to autoplay music on load
+        window.addEventListener('load', () => {
+            startMusic();
+        });
+
+        // Start music on first user interaction
+        document.addEventListener('click', () => {
+            startMusic();
+        }, { once: true });
+
+        musicToggle.addEventListener('click', () => {
+            if (isMuted) {
+                music.play();
+                musicToggle.textContent = '🎵';
+                musicToggle.classList.remove('muted');
+                isMuted = false;
+            } else {
+                music.pause();
+                musicToggle.textContent = '🔇';
+                musicToggle.classList.add('muted');
+                isMuted = true;
+            }
+        });
+
+        // Page Navigation
+        function goToPage(pageNum) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            setTimeout(() => {
+                document.getElementById('page' + pageNum).classList.add('active');
+                window.scrollTo(0, 0);
+                
+                // Stop all videos when leaving page 3
+                if (pageNum !== 3) {
+                    document.querySelectorAll('video').forEach(video => {
+                        video.pause();
+                        video.currentTime = 0;
+                    });
+                }
+            }, 300);
+        }
+
+        // Slideshow Variables
+        let slideIndex = 1;
+
+        // Slideshow Functions
+        function changeSlide(n) {
+            showSlide(slideIndex += n);
+        }
+
+        function currentSlide(n) {
+            showSlide(slideIndex = n);
+        }
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            
+            if (n > slides.length) {
+                slideIndex = 1;
+            }
+            if (n < 1) {
+                slideIndex = slides.length;
+            }
+            
+            // Hide all slides
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+                // Pause all videos
+                const video = slide.querySelector('video');
+                if (video) {
+                    video.pause();
+                    video.currentTime = 0;
+                }
+            });
+            
+            // Remove active class from all dots
+            dots.forEach(dot => {
+                dot.classList.remove('active');
+            });
+            
+            // Show current slide
+            slides[slideIndex - 1].classList.add('active');
+            dots[slideIndex - 1].classList.add('active');
+            
+            // Play video if current slide has one
+            const currentVideo = slides[slideIndex - 1].querySelector('video');
+            if (currentVideo) {
+                currentVideo.play();
+            }
+            
+            // Update counter
+            document.getElementById('currentSlide').textContent = slideIndex;
+        }
+
+        // Keyboard navigation for slideshow
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('page3').classList.contains('active')) {
+                if (e.key === 'ArrowLeft') {
+                    changeSlide(-1);
+                } else if (e.key === 'ArrowRight') {
+                    changeSlide(1);
+                }
+            }
+        });
+
+        // Initialize slideshow when page 3 is shown
+        const originalGoToPage = goToPage;
+        goToPage = function(pageNum) {
+            originalGoToPage(pageNum);
+            if (pageNum === 3) {
+                slideIndex = 1;
+                showSlide(slideIndex);
+                document.getElementById('totalSlides').textContent = document.querySelectorAll('.slide').length;
+            }
+        };
+
+        // Modal Functions
+        function openModal(src) {
+            document.getElementById('modal').classList.add('active');
+            document.getElementById('modalImg').src = src;
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        // Close modal on click outside
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') {
+                closeModal();
+            }
+        });
+
+        // Floating Hearts Animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.textContent = '💜';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.getElementById('heartsBg').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 15000);
+        }
+
+        // Create hearts periodically
+        setInterval(createHeart, 800);
+
+        // Create initial hearts
+        for (let i = 0; i < 15; i++) {
+            setTimeout(createHeart, i * 300);
+        }
+    </script>
+</body>
+</html>
